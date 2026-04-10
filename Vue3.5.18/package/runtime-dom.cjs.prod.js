@@ -1575,15 +1575,10 @@ const withKeys = (fn, modifiers) => {
 
 const rendererOptions = /* @__PURE__ */ shared.extend({ patchProp }, nodeOps);
 let renderer;
-let enabledHydration = false;
 function ensureRenderer() {
   return renderer || (renderer = runtimeCore.createRenderer(rendererOptions));
 }
-function ensureHydrationRenderer() {
-  renderer = enabledHydration ? renderer : runtimeCore.createHydrationRenderer(rendererOptions);
-  enabledHydration = true;
-  return renderer;
-}
+
 const render = (...args) => {
   ensureRenderer().render(...args);
 };
